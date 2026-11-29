@@ -96,6 +96,10 @@ footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
   .hello { padding-top: 1rem; }
   .portrait { max-width: 15rem; }
 }
+/* contact */
+.hello .status { margin-top: 1.25rem; padding-left: .9rem; border-left: 3px solid var(--iris); }
+.hello .status strong { font-weight: 600; }
+.sel { user-select: all; }
 /* Aptos for titles and navigation; the serif carries all running text */
 .nav, h1, h2, summary .t, .more .abs-l, footer { font-family: var(--sans); }
 .role { font-style: italic; }
@@ -109,6 +113,7 @@ footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
     <span class="tabs">
       <a href="#home" data-view="home">Home</a>
       <a href="#research" data-view="research">Research</a>
+      <a href="#contact" data-view="contact">Contact</a>
     </span>
   </nav>
 
@@ -119,8 +124,10 @@ footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
         <h1>Zhuhan Jin</h1>
         <p class="role">PhD Candidate, National University of Singapore</p>
         <p>I am an interdisciplinary researcher working at the intersection of Economics, Computer Science, and Transportation Engineering. My research studies how social networks shape individual choices, with applications to joint travel decisions and electric vehicle adoption. I am a PhD candidate at the National University of Singapore, supervised by Prateek Bansal, and a doctoral researcher at the Singapore-ETH Centre. I hold an MPhil in Economics from the University of Oxford.</p>
+        <p class="status"><strong>I am on the 2026–2027 academic job market</strong> and will complete my PhD in January 2027.</p>
         <ul class="links">
           <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Contact</a></li>
           <li><a href="https://drive.google.com/file/d/1iWNqDdsqv56_IBkO6QBvxlaDWgGq9M-P/view?usp=sharing">CV</a></li>
           <li><a href="https://www.linkedin.com/in/zhuhan-jin">LinkedIn</a></li>
           <li>Email: <span class="sel">jinzhuhan [at] gmail [dot] com</span></li>
@@ -208,12 +215,19 @@ footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
     </div>
   </main>
 
+  <main id="view-contact" hidden>
+    <div class="r-head">
+      <h1>Contact</h1>
+      <p>I am actively seeking academic positions on the 2026–2027 job market and will complete my PhD in Civil and Environmental Engineering at the National University of Singapore in January 2027. I welcome inquiries about postdoctoral positions and research collaborations. You can reach me by <a class="js-mail" href="#contact">email</a>.</p>
+    </div>
+  </main>
+
   <footer>Zhuhan Jin · Singapore · Updated November 2026</footer>
 </div>
 
 <script>
 (function () {
-  var views = { home: document.getElementById('view-home'), research: document.getElementById('view-research') };
+  var views = { home: document.getElementById('view-home'), research: document.getElementById('view-research'), contact: document.getElementById('view-contact') };
   function show() {
     var name = location.hash.replace('#', '');
     if (!views[name]) name = 'home';
@@ -223,6 +237,8 @@ footer { margin-top: 3.5rem; font-size: .85rem; color: var(--muted); }
     });
     window.scrollTo(0, 0);
   }
+  // assemble the address at runtime so it never appears in the page source
+  document.querySelectorAll('.js-mail').forEach(function (a) { a.href = 'mailto:' + ['jinzhuhan', 'gmail.com'].join('@'); });
   window.addEventListener('hashchange', show);
   show();
 
